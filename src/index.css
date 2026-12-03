@@ -1647,13 +1647,8 @@ body {
 .pd-image {
   width: 100%;
   height: 480px;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
-  transition: transform 0.6s ease;
-}
-
-.pd-image-wrap:hover .pd-image {
-  transform: scale(1.04);
 }
 
 .pd-badge {
@@ -4718,8 +4713,7 @@ body {
   pointer-events: auto;
 }
 
-.hero-scene canvas,
-.pd-stage canvas {
+.hero-scene canvas {
   display: block;
   width: 100% !important;
   height: 100% !important;
@@ -4729,29 +4723,9 @@ body {
   perspective: var(--perspective);
 }
 
-.pd-stage {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
 .pd-image-section {
   position: relative;
-  perspective: var(--perspective);
   min-height: 480px;
-}
-
-.pd-image-wrap {
-  position: relative;
-  z-index: 1;
-  background: transparent;
-  box-shadow: none;
-  border-radius: var(--radius-lg);
-}
-
-.pd-image-wrap .pd-image {
-  position: relative;
-  z-index: 1;
 }
 
 /* Global tilt cards */
@@ -4761,9 +4735,7 @@ body {
 .featured-category-card,
 .sc-item,
 .auth-card,
-.profile-card,
-.pd-image-wrap,
-.detail-image-wrap {
+.profile-card {
   transform-style: preserve-3d;
   will-change: transform;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
@@ -4808,6 +4780,12 @@ body {
   transform: perspective(var(--perspective)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 }
 
+.auth-page .auth-card {
+  transform: none;
+  transform-style: flat;
+  will-change: auto;
+}
+
 .auth-card.tilt-active {
   box-shadow: var(--depth-3);
 }
@@ -4815,11 +4793,6 @@ body {
 .sc-item.tilt-active {
   transform: perspective(var(--perspective)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(16px);
   box-shadow: var(--depth-3);
-}
-
-.pd-image-wrap.tilt-active,
-.detail-image-wrap.tilt-active {
-  transform: perspective(var(--perspective)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(30px);
 }
 
 /* Buttons: extruded 3D press */
@@ -4849,6 +4822,24 @@ body {
 .btn-outline:hover {
   transform: perspective(600px) translateY(-3px) translateZ(6px);
   box-shadow: 0 6px 0 rgba(26, 26, 46, 0.14), 0 14px 28px rgba(255, 109, 0, 0.28);
+}
+
+.auth-page .btn {
+  transform: none;
+  transform-style: flat;
+}
+
+.auth-page .btn-primary {
+  box-shadow: 0 4px 16px rgba(255, 109, 0, 0.3);
+}
+
+.auth-page .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(255, 109, 0, 0.4);
+}
+
+.auth-page .btn-primary:active {
+  transform: translateY(0);
 }
 
 .shop-product-add,
@@ -5043,30 +5034,10 @@ body {
   .sc-item,
   .auth-card,
   .profile-card,
-  .pd-image-wrap,
-  .detail-image-wrap {
+  .pd-image-wrap {
     transform: none !important;
     transition: none;
   }
-}
-
-/* Product stage overlay helpers */
-.pd-image-wrap--overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: transparent !important;
-}
-
-.pd-placeholder--ghost {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: transparent !important;
-  box-shadow: none !important;
-  opacity: 0.25;
-  pointer-events: none;
 }
 
 .hero-image-area .hero-shape {

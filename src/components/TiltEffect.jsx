@@ -1,7 +1,7 @@
 import { useEffect } from "react"
 
 const SELECTOR =
-  ".tilt, .shop-product-card, .product-card, .category-card, .featured-category-card, .sc-item, .auth-card, .profile-card, .pd-image-wrap, .detail-image-wrap"
+  ".tilt, .shop-product-card, .product-card, .category-card, .featured-category-card, .sc-item, .auth-card, .profile-card"
 
 export default function TiltEffect() {
   useEffect(() => {
@@ -9,7 +9,7 @@ export default function TiltEffect() {
 
     function onMove(e) {
       const el = e.target.closest?.(SELECTOR)
-      if (!el) return
+      if (!el || el.closest(".auth-page")) return
       const rect = el.getBoundingClientRect()
       const px = (e.clientX - rect.left) / rect.width
       const py = (e.clientY - rect.top) / rect.height
@@ -20,7 +20,7 @@ export default function TiltEffect() {
 
     function onLeave(e) {
       const el = e.target.closest?.(SELECTOR)
-      if (!el) return
+      if (!el || el.closest(".auth-page")) return
       el.style.setProperty("--rx", "0deg")
       el.style.setProperty("--ry", "0deg")
       el.classList.remove("tilt-active")
