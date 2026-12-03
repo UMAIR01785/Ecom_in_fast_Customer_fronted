@@ -1,5 +1,10 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { getProducts, getProductsByCategory, getProduct } from "../api/products"
+import {
+  getProducts,
+  getProductsByCategory,
+  getProduct,
+  searchProducts,
+} from "../api/products"
 import { getCategories, getCategory } from "../api/categories"
 import { getProductVariants } from "../api/productVariants"
 import { queryKeys } from "../api/queryKeys"
@@ -62,7 +67,18 @@ export function useProductVariants(productId) {
     queryKey: queryKeys.variants.byProduct(productId),
     queryFn: () => getProductVariants(productId),
     enabled: Boolean(productId),
-    staleTime: 5 * 60_000,
-    gcTime: 30 * 60_000,
+    staleTime: 30_000,
+    gcTime: 5 * 60_000,
+  })
+}
+
+export function useProductSearch(params, { enabled = true } = {}) {
+  return useQuery({
+    queryKey: queryKeys.products.search(params),
+    queryFn: () => searchProducts(params),
+    enabled,
+    placeholderData: keepPreviousData,
+    staleTime: 60_000,
+    gcTime: 5 * 60_000,
   })
 }

@@ -58,6 +58,23 @@ export default function ProductDetail() {
       : null
     : product?.stock
 
+  const addDisabled =
+    adding ||
+    (hasVariants && (!selectedVariant || selectedVariant.stock <= 0)) ||
+    (!hasVariants && (!product || product.stock === 0))
+
+  const addLabel = adding
+    ? "ADDING..."
+    : hasVariants
+      ? !selectedVariant
+        ? "SELECT SIZE & COLOR"
+        : selectedVariant.stock <= 0
+          ? "OUT OF STOCK"
+          : "ADD TO BAG"
+      : product?.stock > 0
+        ? "ADD TO BAG"
+        : "OUT OF STOCK"
+
   async function handleAddToCart() {
     if (!product || adding) return
     if (hasVariants && !selectedVariant) {
@@ -226,24 +243,10 @@ export default function ProductDetail() {
           <div className="pd-actions">
             <button
               className="btn btn-primary btn-lg pd-btn-cart"
-              disabled={
-                adding ||
-                (hasVariants && (!selectedVariant || selectedVariant.stock <= 0)) ||
-                (!hasVariants && product.stock === 0)
-              }
+              disabled={addDisabled}
               onClick={handleAddToCart}
             >
-              {adding
-                ? "ADDING..."
-                : hasVariants
-                  ? !selectedVariant
-                    ? "SELECT SIZE & COLOR"
-                    : selectedVariant.stock <= 0
-                      ? "OUT OF STOCK"
-                      : "ADD TO BAG"
-                  : product.stock > 0
-                    ? "ADD TO BAG"
-                    : "OUT OF STOCK"}
+              {addLabel}
             </button>
             <button className="btn btn-outline btn-lg pd-btn-wishlist">
               &#9825;
@@ -263,6 +266,20 @@ export default function ProductDetail() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="pd-mobile-bar">
+        <div className="pd-mobile-bar-price">
+          <span>Price</span>
+          <strong>Rs {displayPrice.toFixed(2)}</strong>
+        </div>
+        <button
+          className="btn btn-primary pd-mobile-bar-btn"
+          disabled={addDisabled}
+          onClick={handleAddToCart}
+        >
+          {addLabel}
+        </button>
       </div>
 
       <div className="pd-tabs">

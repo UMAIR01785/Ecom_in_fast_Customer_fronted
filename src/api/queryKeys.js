@@ -4,6 +4,7 @@ export const queryKeys = {
     lists: () => ["products", "list"],
     list: (params) => ["products", "list", params],
     byCategory: (slug) => ["products", "byCategory", slug],
+    search: (params) => ["products", "search", params],
     detail: (categorySlug, productSlug) => [
       "products",
       "detail",

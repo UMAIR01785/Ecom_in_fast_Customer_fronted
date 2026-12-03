@@ -25,6 +25,7 @@ import PaymentCancel from "./pages/PaymentCancel"
 import Orders from "./pages/Orders"
 import OrderDetail from "./pages/OrderDetail"
 import Refunds from "./pages/Refunds"
+import Search from "./pages/Search"
 
 const ADMIN_URL = import.meta.env.VITE_ADMIN_URL || "http://localhost:5174"
 
@@ -95,6 +96,7 @@ function WebLayout() {
         <Route path="/payment/success" element={<PaymentSuccess />} />
         <Route path="/payment/cancel" element={<PaymentCancel />} />
         <Route path="/shop" element={<Categories />} />
+        <Route path="/search" element={<Search />} />
         <Route path="/:slug" element={<CategoryDetail />} />
         <Route path="/:categorySlug/:productSlug" element={<ProductDetail />} />
         <Route path="*" element={<Navigate to="/" replace />} />

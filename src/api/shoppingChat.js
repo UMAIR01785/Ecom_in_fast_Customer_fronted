@@ -1,10 +1,13 @@
-import api from "./client"
+import api, { postEventStream } from "./client"
 
-export async function sendShoppingChatMessage(message, conversationId = null) {
+export async function sendShoppingChatMessage(
+  message,
+  conversationId = null,
+  onToken
+) {
   const payload = { message }
   if (conversationId != null) payload.conversation_id = conversationId
-  const res = await api.post("/shopping-chat/messages", payload)
-  return res.data
+  return postEventStream("/shopping-chat/messages", payload, onToken)
 }
 
 export async function checkoutShoppingChat(orderAddress, paymentMethod, confirmed = true) {

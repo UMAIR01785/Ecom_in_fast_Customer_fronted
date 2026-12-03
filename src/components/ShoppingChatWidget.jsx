@@ -952,23 +952,59 @@ export default function ShoppingChatWidget() {
     }
     setMessages((prev) => [...prev, userMessage])
 
+    const replyId = nextLocalId("local-assistant")
     try {
-      const data = await sendShoppingChatMessage(content, conversationId)
+      const data = await sendShoppingChatMessage(
+        content,
+        conversationId,
+        (token) => {
+          setMessages((prev) => {
+            const existing = prev.find((message) => message.id === replyId)
+            if (!existing) {
+              return [
+                ...prev,
+                {
+                  id: replyId,
+                  role: "assistant",
+                  content: token,
+                  products: [],
+                  created_at: new Date().toISOString(),
+                },
+              ]
+            }
+            return prev.map((message) =>
+              message.id === replyId
+                ? { ...message, content: message.content + token }
+                : message
+            )
+          })
+        }
+      )
 
       const replyMessage = {
-        id: nextLocalId("local-assistant"),
+        id: replyId,
         role: "assistant",
         content: data.reply,
         products: data.products || [],
         created_at: new Date().toISOString(),
       }
 
-      setMessages((prev) => [...prev, replyMessage])
+      setMessages((prev) => {
+        const wasStreamed = prev.some((message) => message.id === replyId)
+        return wasStreamed
+          ? prev.map((message) =>
+              message.id === replyId ? replyMessage : message
+            )
+          : [...prev, replyMessage]
+      })
 
       if (data.conversation_id != null) {
         setConversationId(data.conversation_id)
       }
     } catch (err) {
+      setMessages((prev) =>
+        prev.filter((message) => message.id !== replyId)
+      )
       if (err?.response?.status === 404) {
         setConversationId(null)
         setError("This conversation expired. Send your message again to start fresh.")
@@ -1087,7 +1123,7 @@ export default function ShoppingChatWidget() {
               </div>
             ))}
 
-            {sending && (
+            {sending && messages[messages.length - 1]?.role !== "assistant" && (
               <div className="chat-bubble-row assistant">
                 <div className="chat-bubble">
                   <div className="chat-typing">
